@@ -1,6 +1,6 @@
 # Flask + MySQL app
 
-A minimal Flask application that connects to MySQL and exposes a health check and a sample users endpoint.
+A Flask application with a dashboard that connects to MySQL and shows service status and sample users.
 
 ## Requirements
 
@@ -49,11 +49,27 @@ A minimal Flask application that connects to MySQL and exposes a health check an
    python app.py
    ```
 
-The app listens on port 5000. Visit `http://localhost:5000/`, `/db-test`, or `/users`.
+The app listens on port 5000. Visit `http://localhost:5000/` for the dashboard, `/db-test` for the database connection check, or `/users` for the users JSON endpoint.
+
+## Run with Docker
+
+Build the image from this directory:
+
+```bash
+docker build -t flask-mysql-app .
+```
+
+Create `.env` from `.env.example` and set `DB_HOST` to a MySQL host reachable
+from the container (not `127.0.0.1`, which refers to the container itself).
+Then start the app:
+
+```bash
+docker run --rm --name flask-mysql-app --env-file .env -p 5000:5000 flask-mysql-app
+```
 
 ## Routes
 
-- `GET /` — basic application health response
+- `GET /` — application dashboard
 - `GET /db-test` — verifies the MySQL connection
 - `GET /users` — returns rows from the `users` table as JSON
 

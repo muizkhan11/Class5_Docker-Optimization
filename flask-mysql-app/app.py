@@ -7,7 +7,7 @@ import os
 
 import mysql.connector
 from dotenv import load_dotenv
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 
 load_dotenv()
 app = Flask(__name__)
@@ -27,11 +27,8 @@ def get_db_connection():
 
 @app.get("/")
 def home():
-    """Basic health route."""
-    return jsonify(
-        message="Flask + MySQL app is running",
-        endpoints=["/db-test", "/users"],
-    )
+    """Render the application dashboard."""
+    return render_template("index.html")
 
 
 @app.get("/db-test")
